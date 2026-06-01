@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Test Statystyka - Grupa A i B</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background:#f4f4f4;
+    margin:20px;
+}
+
+.container{
+    max-width:1100px;
+    margin:auto;
+    background:white;
+    padding:20px;
+    border-radius:12px;
+    box-shadow:0 0 10px rgba(0,0,0,.1);
+}
+
+h1,h2{
+    text-align:center;
+}
+
+.question{
+    margin-bottom:15px;
+    padding:15px;
+    border:1px solid #ddd;
+    border-radius:8px;
+}
+
+label{
+    display:block;
+    margin:5px 0;
+    cursor:pointer;
+}
+
+button{
+    display:block;
+    width:100%;
+    padding:15px;
+    font-size:18px;
+    border:none;
+    border-radius:8px;
+    background:#007bff;
+    color:white;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#0056b3;
+}
+
+.correct{
+    background:#d4edda;
+}
+
+.wrong{
+    background:#f8d7da;
+}
+
+#result{
+    margin-top:20px;
+    font-size:24px;
+    font-weight:bold;
+    text-align:center;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>TEST STATYSTYKA</h1>
+
+<form id="quiz">
+
+<h2>GRUPA A</h2>
+
+<div class="question" id="box1">
+<p>1. Średnia arytmetyczna i mediana to:</p>
+<label><input type="radio" name="q1" value="a"> miary asymetrii</label>
+<label><input type="radio" name="q1" value="b"> miary korelacji</label>
+<label><input type="radio" name="q1" value="c"> miary rozproszenia</label>
+<label><input type="radio" name="q1" value="d"> miary skupienia</label>
+</div>
+
+<div class="question" id="box2">
+<p>2. Rozkład dla małych prób przy nieznanym odchyleniu:</p>
+<label><input type="radio" name="q2" value="a"> N(m,σ)</label>
+<label><input type="radio" name="q2" value="b"> N(0,1)</label>
+<label><input type="radio" name="q2" value="c"> t-Studenta</label>
+<label><input type="radio" name="q2" value="d"> chi-kwadrat</label>
+</div>
+
+<div class="question" id="box3">
+<p>3. Przedział ufności dla średniej z N(0,1) wymaga:</p>
+<label><input type="radio" name="q3" value="a"> dużej próby</label>
+<label><input type="radio" name="q3" value="b"> odchylenia s</label>
+<label><input type="radio" name="q3" value="c"> małej próby</label>
+<label><input type="radio" name="q3" value="d"> odchylenia σ</label>
+</div>
+
+<div class="question" id="box4">
+<p>4. Do wyznaczenia liczby pomiarów należy przyjąć:</p>
+<label><input type="radio" name="q4" value="a"> maksymalny dopuszczalny błąd</label>
+<label><input type="radio" name="q4" value="b"> współczynnik ufności</label>
+<label><input type="radio" name="q4" value="c"> chi-kwadrat</label>
+<label><input type="radio" name="q4" value="d"> N(0,1)</label>
+</div>
+
+<div class="question" id="box5">
+<p>5. Test istotności pozwala podjąć decyzję o:</p>
+<label><input type="radio" name="q5" value="a"> przyjęciu H₀</label>
+<label><input type="radio" name="q5" value="b"> odrzuceniu H₀</label>
+<label><input type="radio" name="q5" value="c"> przyjęciu H₁</label>
+<label><input type="radio" name="q5" value="d"> braku podstaw odrzucenia H₀</label>
+</div>
+
+<div class="question" id="box6">
+<p>6. Obszary krytyczne mogą być:</p>
+<label><input type="radio" name="q6" value="a"> środkowe</label>
+<label><input type="radio" name="q6" value="b"> dwustronne</label>
+<label><input type="radio" name="q6" value="c"> nieograniczone</label>
+<label><input type="radio" name="q6" value="d"> prawostronne</label>
+</div>
+
+<div class="question" id="box7">
+<p>7. Dla dwóch średnich stosuje się t-Studenta gdy znamy:</p>
+<label><input type="radio" name="q7" value="a"> tylko małe próby</label>
+<label><input type="radio" name="q7" value="b"> odchylenia s</label>
+<label><input type="radio" name="q7" value="c"> odchylenia σ</label>
+<label><input type="radio" name="q7" value="d"> tylko duże próby</label>
+</div>
+
+<div class="question" id="box8">
+<p>8. Hipoteza alternatywna dla wariancji:</p>
+<label><input type="radio" name="q8" value="a"> σ² &lt; σ₀²</label>
+<label><input type="radio" name="q8" value="b"> σ² &gt; σ₀²</label>
+<label><input type="radio" name="q8" value="c"> σ² = σ₀²</label>
+<label><input type="radio" name="q8" value="d"> σ₁² &gt; σ₂²</label>
+</div>
+
+<div class="question" id="box9">
+<p>9. Gdy warunek obszaru krytycznego nie jest spełniony:</p>
+<label><input type="radio" name="q9" value="a"> przyjąć H₀</label>
+<label><input type="radio" name="q9" value="b"> odrzucić H₀</label>
+<label><input type="radio" name="q9" value="c"> zmienić H₁</label>
+<label><input type="radio" name="q9" value="d"> brak podstaw odrzucenia H₀</label>
+</div>
+
+<div class="question" id="box10">
+<p>10. Test dwóch frakcji wykorzystuje:</p>
+<label><input type="radio" name="q10" value="a"> chi-kwadrat</label>
+<label><input type="radio" name="q10" value="b"> N(0,1)</label>
+<label><input type="radio" name="q10" value="c"> t-Studenta</label>
+<label><input type="radio" name="q10" value="d"> F-Snedecora</label>
+</div>
+
+<h2>GRUPA B</h2>
+
+<div class="question" id="box11">
+<p>11. Poziom istotności oznaczamy:</p>
+<label><input type="radio" name="q11" value="a"> α</label>
+<label><input type="radio" name="q11" value="b"> 1-α</label>
+<label><input type="radio" name="q11" value="c"> σ²</label>
+<label><input type="radio" name="q11" value="d"> m/n</label>
+</div>
+
+<div class="question" id="box12">
+<p>12. Parametry populacji obejmują miary:</p>
+<label><input type="radio" name="q12" value="a"> korelacji</label>
+<label><input type="radio" name="q12" value="b"> rozproszenia</label>
+<label><input type="radio" name="q12" value="c"> istotności</label>
+<label><input type="radio" name="q12" value="d"> skupienia</label>
+</div>
+
+<div class="question" id="box13">
+<p>13. Przedział ufności dla procentu wymaga:</p>
+<label><input type="radio" name="q13" value="a"> małej próby</label>
+<label><input type="radio" name="q13" value="b"> N(0,1)</label>
+<label><input type="radio" name="q13" value="c"> dużej próby</label>
+<label><input type="radio" name="q13" value="d"> σ</label>
+</div>
+
+<div class="question" id="box14">
+<p>14. Liczbę pomiarów wyznacza się dla:</p>
+<label><input type="radio" name="q14" value="a"> odchylenia</label>
+<label><input type="radio" name="q14" value="b"> wariancji</label>
+<label><input type="radio" name="q14" value="c"> średniej</label>
+<label><input type="radio" name="q14" value="d"> frakcji</label>
+</div>
+
+<div class="question" id="box15">
+<p>15. Testy istotności nie uwzględniają błędu:</p>
+<label><input type="radio" name="q15" value="a"> I rodzaju</label>
+<label><input type="radio" name="q15" value="b"> II rodzaju</label>
+<label><input type="radio" name="q15" value="c"> pozornego</label>
+<label><input type="radio" name="q15" value="d"> I i II rodzaju</label>
+</div>
+
+<div class="question" id="box16">
+<p>16. Hipoteza alternatywna może mieć postać:</p>
+<label><input type="radio" name="q16" value="a"> m ≠ 3815</label>
+<label><input type="radio" name="q16" value="b"> p > p₀</label>
+<label><input type="radio" name="q16" value="c"> m₁ < m₂</label>
+<label><input type="radio" name="q16" value="d"> σ₁² ≠ σ₂²</label>
+</div>
+
+<div class="question" id="box17">
+<p>17. Test dwóch frakcji wykorzystuje:</p>
+<label><input type="radio" name="q17" value="a"> chi-kwadrat</label>
+<label><input type="radio" name="q17" value="b"> t-Studenta</label>
+<label><input type="radio" name="q17" value="c"> F-Snedecora</label>
+<label><input type="radio" name="q17" value="d"> N(0,1)</label>
+</div>
+
+<div class="question" id="box18">
+<p>18. Dwustronny obszar krytyczny:</p>
+<label><input type="radio" name="q18" value="a"> |t| ≥ tα</label>
+<label><input type="radio" name="q18" value="b"> |u| ≥ uα</label>
+<label><input type="radio" name="q18" value="c"> |u| ≤ uα</label>
+<label><input type="radio" name="q18" value="d"> χ² > χ²α</label>
+</div>
+
+<div class="question" id="box19">
+<p>19. W hipotezie alternatywnej stosuje się znak:</p>
+<label><input type="radio" name="q19" value="a"> =</label>
+<label><input type="radio" name="q19" value="b"> ></label>
+<label><input type="radio" name="q19" value="c"> ≈</label>
+<label><input type="radio" name="q19" value="d"> ≠</label>
+</div>
+
+<div class="question" id="box20">
+<p>20. Poziom istotności α określa:</p>
+<label><input type="radio" name="q20" value="a"> błąd hipotetyczny</label>
+<label><input type="radio" name="q20" value="b"> błąd I rodzaju</label>
+<label><input type="radio" name="q20" value="c"> zwiększenie próby</label>
+<label><input type="radio" name="q20" value="d"> konieczność N(0,1)</label>
+</div>
+
+<button type="button" onclick="checkAnswers()">
+Sprawdź wynik
+</button>
+
+</form>
+
+<div id="result"></div>
+
+</div>
+
+<script>
+function checkAnswers() {
+
+const answers = {
+q1:"d",
+q2:"c",
+q3:"d",
+q4:"a",
+q5:"b",
+q6:"d",
+q7:"b",
+q8:"a",
+q9:"d",
+q10:"b",
+q11:"a",
+q12:"b",
+q13:"b",
+q14:"c",
+q15:"b",
+q16:"c",
+q17:"d",
+q18:"b",
+q19:"b",
+q20:"b"
+};
+
+let score = 0;
+
+for(let i=1;i<=20;i++){
+
+    const box = document.getElementById("box"+i);
+    box.classList.remove("correct","wrong");
+
+    const selected =
+        document.querySelector(`input[name="q${i}"]:checked`);
+
+    if(selected){
+
+        if(selected.value === answers["q"+i]){
+            score++;
+            box.classList.add("correct");
+        } else {
+            box.classList.add("wrong");
+        }
+    }
+}
+
+const percent = ((score/20)*100).toFixed(0);
+
+document.getElementById("result").innerHTML =
+`Wynik: ${score}/20 (${percent}%)`;
+}
+</script>
+
+</body>
+</html>

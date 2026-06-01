@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Symulacja Pop-upu</title>
+    <style>
+        /* Tło strony - tutaj możesz wstawić swój obrazek */
+        body {
+            margin: 0;
+            height: 100vh;
+            background-color: #333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial, sans-serif;
+        }
+
+        /* Kontener okienka */
+        .popup {
+            width: 400px;
+            background-color: #f0f0f0;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            text-align: center;
+            margin-top: 300px;
+        }
+
+        /* Zielony pasek nagłówka */
+        .popup-header {
+            background-color: #44a020;
+            height: 30px;
+            width: 100%;
+        }
+
+        /* Zawartość okienka */
+        .popup-content {
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .icon {
+            font-size: 40px;
+            color: #f1c40f;
+        }
+
+        .text-area {
+            text-align: left;
+        }
+
+        .text-area h2 {
+            margin: 0;
+            font-size: 16px;
+            color: #000;
+        }
+
+        .text-area p {
+            margin: 5px 0 0;
+            font-size: 14px;
+            color: #333;
+        }
+
+        /* Przyciski */
+        .popup-footer {
+            padding-bottom: 20px;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn {
+            background-color: #44a020;
+            color: white;
+            border: none;
+            padding: 8px 30px;
+            border-radius: 4px;
+            font-weight: bold;
+            cursor: pointer;
+            min-width: 100px;
+        }
+
+        .btn:hover {
+            background-color: #36851a;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="popup">
+        <div class="popup-header"></div>
+        <div class="popup-content">
+            <div class="icon">⚠️</div>
+            <div class="text-area">
+                <h2>Blanka szuka mężczyzn<br>w Twojej okolicy (2,6 km)</h2>
+                <p>Chcesz ją poznać?</p>
+            </div>
+        </div>
+        <div class="popup-footer">
+            <button class="btn" onclick="alert('Kliknięto Tak')">Tak</button>
+            <button class="btn" onclick="alert('Kliknięto Nie')">Nie</button>
+        </div>
+    </div>
+
+</body>
+</html>
