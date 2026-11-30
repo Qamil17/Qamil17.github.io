@@ -1,0 +1,596 @@
+/* ==========================================================================
+   FLUTOWNIA.NET - QUIZ (Styl Retro Web 1.0 / lata 2000)
+   Modelowanie baz danych (Semestr 3)
+   ========================================================================== */
+
+* {
+    box-sizing: border-box;
+    border-radius: 0 !important;
+}
+
+body {
+    background-color: #000033;
+    background-image:
+        linear-gradient(#000033 2px, transparent 2px),
+        linear-gradient(90deg, #000033 2px, transparent 2px),
+        linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+    background-size: 50px 50px;
+    color: #CCCCCC;
+    font-family: Verdana, sans-serif;
+    font-size: 13px;
+    margin: 0;
+    padding: 10px 8px 24px 8px;
+    scrollbar-face-color: #000033;
+    scrollbar-arrow-color: #FFFF00;
+}
+
+a {
+    text-decoration: none;
+}
+
+a:link {
+    color: #00FF00;
+}
+
+a:visited {
+    color: #00FF00;
+}
+
+a:hover {
+    color: #FFFF00;
+    cursor: crosshair;
+    text-decoration: underline;
+}
+
+/* Główny wyśrodkowany kontener 800px */
+.main-container {
+    width: 800px;
+    max-width: 100%;
+    margin: 0 auto;
+    background-color: #000000;
+    border: 2px solid #666666;
+}
+
+/* Pasek nawigacji / powrotu na górze */
+.top-nav-bar {
+    background-color: #111111;
+    border-bottom: 1px dashed #666666;
+    padding: 8px 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.back-btn {
+    display: inline-block;
+    border: 1px outset #CCCCCC;
+    background-color: #333333;
+    color: #00FF00 !important;
+    font-family: Verdana, sans-serif;
+    font-size: 11px;
+    font-weight: bold;
+    padding: 4px 10px;
+    letter-spacing: 0.5px;
+}
+
+.back-btn:hover {
+    background-color: #444444;
+    color: #FFFF00 !important;
+    text-decoration: none;
+    cursor: crosshair;
+}
+
+.back-btn:active {
+    border-style: inset;
+}
+
+.portal-badge {
+    font-family: "Courier New", monospace;
+    font-size: 11px;
+    color: #999999;
+}
+
+/* Nagłówek portalu */
+.header {
+    text-align: center;
+    background-color: #000066;
+    border: 3px ridge #333399;
+    padding: 18px 16px;
+}
+
+.header h1 {
+    font-family: "Courier New", monospace;
+    color: #FFFF00;
+    text-shadow: 2px 2px #FF0000;
+    font-size: 32px;
+    margin: 0 0 6px 0;
+    letter-spacing: 1px;
+}
+
+.header .subtitle {
+    font-family: Verdana, sans-serif;
+    font-size: 13px;
+    font-weight: bold;
+    color: #FFFFFF;
+    margin: 0;
+    letter-spacing: 0.5px;
+}
+
+/* Pasek z informacją w stylu 2000s */
+.marquee-bar {
+    background-color: #000044;
+    color: #FFFF00;
+    border-bottom: 1px dashed #666666;
+    padding: 4px 10px;
+    font-family: "Courier New", monospace;
+    font-size: 11px;
+    text-align: center;
+    letter-spacing: 0.5px;
+}
+
+/* Obszar główny quizu */
+.quiz-wrapper {
+    padding: 16px;
+}
+
+/* Pasek statystyk widoczny cały czas nad pytaniem */
+.stats-bar {
+    background-color: #111111;
+    border: 1px dotted #00FF00;
+    padding: 10px 12px;
+    margin-bottom: 16px;
+}
+
+.stats-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.stats-text {
+    font-family: "Courier New", monospace;
+    font-size: 13px;
+    font-weight: bold;
+    color: #CCCCCC;
+    line-height: 1.5;
+}
+
+.stats-text .stat-remaining {
+    color: #FFFF00;
+}
+
+.stats-text .stat-passed {
+    color: #00FF00;
+}
+
+.stats-text .stat-errors {
+    color: #FF4444;
+}
+
+.stats-sep {
+    color: #666666;
+    margin: 0 6px;
+}
+
+/* Retro pasek postępu */
+.progress-track {
+    width: 100%;
+    height: 12px;
+    background-color: #000000;
+    border: 1px inset #666666;
+    margin-top: 8px;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    background-color: #00AA00;
+    background-image: repeating-linear-gradient(
+        90deg,
+        #00CC00 0px,
+        #00CC00 8px,
+        #007700 8px,
+        #007700 10px
+    );
+}
+
+/* Klasyczne przyciski 3D (outset / inset) */
+.retro-btn {
+    font-family: Verdana, sans-serif;
+    font-size: 12px;
+    font-weight: bold;
+    padding: 7px 14px;
+    border: 2px outset #CCCCCC;
+    background-color: #333333;
+    color: #FFFFFF;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.retro-btn:hover:not(:disabled) {
+    background-color: #444444;
+    color: #FFFF00;
+}
+
+.retro-btn:active:not(:disabled) {
+    border-style: inset;
+}
+
+.retro-btn:disabled {
+    background-color: #1A1A1A;
+    color: #555555;
+    border: 2px outset #444444;
+    cursor: not-allowed;
+}
+
+.retro-btn-reset {
+    font-size: 11px;
+    padding: 5px 10px;
+    color: #FFCC00;
+    border: 1px outset #CCCCCC;
+}
+
+.retro-btn-reset:hover:not(:disabled) {
+    background-color: #442200;
+    color: #FFFF00;
+}
+
+.retro-btn-check {
+    background-color: #003366;
+    border: 2px outset #6699CC;
+    color: #FFFF00;
+}
+
+.retro-btn-check:hover:not(:disabled) {
+    background-color: #004488;
+    color: #FFFFFF;
+}
+
+.retro-btn-next {
+    background-color: #004400;
+    border: 2px outset #00CC00;
+    color: #00FF00;
+}
+
+.retro-btn-next:hover:not(:disabled) {
+    background-color: #006600;
+    color: #FFFF00;
+}
+
+/* Sekcja pytania */
+.question-panel {
+    border: 1px dashed #666666;
+    background-color: #0A0A0A;
+    padding: 16px;
+}
+
+.question-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    padding-bottom: 6px;
+    border-bottom: 1px dashed #444444;
+    font-family: "Courier New", monospace;
+    font-size: 11px;
+    color: #999999;
+}
+
+.question-badge {
+    color: #00FF00;
+    font-weight: bold;
+}
+
+.repeat-badge {
+    background-color: #330000;
+    border: 1px solid #FF0000;
+    color: #FF6666;
+    padding: 1px 6px;
+    font-weight: bold;
+}
+
+.question-text {
+    font-size: 15px;
+    font-weight: bold;
+    color: #FFFFFF;
+    line-height: 1.55;
+    margin: 0 0 16px 0;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+}
+
+.question-hint {
+    font-size: 11px;
+    color: #888888;
+    margin: -10px 0 14px 0;
+    font-style: italic;
+}
+
+/* Lista odpowiedzi z checkboxami */
+.options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.option-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 12px;
+    background-color: #141414;
+    border: 1px solid #555555;
+    color: #CCCCCC;
+    cursor: pointer;
+    user-select: none;
+    line-height: 1.45;
+}
+
+.option-row:hover:not(.locked) {
+    background-color: #1B1B38;
+    border-color: #9999FF;
+    color: #FFFFFF;
+}
+
+.option-row.selected:not(.locked) {
+    background-color: #000044;
+    border: 1px solid #FFFF00;
+    color: #FFFFFF;
+}
+
+.option-row.locked {
+    cursor: default;
+}
+
+.option-checkbox {
+    appearance: none;
+    -webkit-appearance: none;
+    flex: 0 0 16px;
+    width: 16px;
+    height: 16px;
+    margin: 2px 0 0 0;
+    background-color: #000000;
+    border: 2px inset #999999;
+    cursor: pointer;
+    position: relative;
+}
+
+.option-checkbox:checked {
+    background-color: #003300;
+    border-color: #00FF00;
+}
+
+.option-checkbox:checked::after {
+    content: "X";
+    position: absolute;
+    top: -2px;
+    left: 2px;
+    font-family: "Courier New", monospace;
+    font-size: 13px;
+    font-weight: bold;
+    color: #00FF00;
+    line-height: 16px;
+}
+
+.option-row.locked .option-checkbox {
+    cursor: default;
+}
+
+.option-text {
+    flex: 1;
+    word-wrap: break-word;
+    white-space: pre-wrap;
+}
+
+.option-tag {
+    flex: 0 0 auto;
+    font-family: "Courier New", monospace;
+    font-size: 11px;
+    font-weight: bold;
+    margin-left: 8px;
+    white-space: nowrap;
+}
+
+/* Podświetlenie po sprawdzeniu */
+.option-row.correct {
+    background-color: #003300;
+    border: 1px solid #00FF00;
+    color: #00FF00;
+}
+
+.option-row.correct .option-checkbox {
+    border-color: #00FF00;
+}
+
+.option-row.wrong {
+    background-color: #330000;
+    border: 1px solid #FF0000;
+    color: #FF0000;
+}
+
+.option-row.wrong .option-checkbox {
+    background-color: #330000;
+    border-color: #FF0000;
+}
+
+.option-row.wrong .option-checkbox:checked::after {
+    color: #FF0000;
+}
+
+.option-row.neutral-after {
+    background-color: #0D0D0D;
+    border: 1px dashed #333333;
+    color: #666666;
+}
+
+/* Komunikat zwrotny DOBRZE / ŹLE */
+.feedback-box {
+    display: none;
+    font-family: "Courier New", monospace;
+    font-size: 16px;
+    font-weight: bold;
+    text-align: center;
+    padding: 10px 12px;
+    margin-bottom: 14px;
+    letter-spacing: 1px;
+}
+
+.feedback-box.visible {
+    display: block;
+}
+
+.feedback-box.success {
+    background-color: #002200;
+    border: 1px dotted #00FF00;
+    color: #00FF00;
+}
+
+.feedback-box.error {
+    background-color: #2A0000;
+    border: 1px dotted #FF0000;
+    color: #FF3333;
+}
+
+/* Przyciski akcji */
+.actions-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-top: 8px;
+    border-top: 1px dashed #444444;
+}
+
+.shortcuts-info {
+    font-family: "Courier New", monospace;
+    font-size: 11px;
+    color: #777777;
+    text-align: center;
+    margin-top: 12px;
+}
+
+/* Ekran pustej bazy i ekran końcowy */
+.state-panel {
+    display: none;
+    border: 1px dotted #00FF00;
+    background-color: #0A0A0A;
+    padding: 24px 18px;
+    text-align: center;
+}
+
+.state-panel.visible {
+    display: block;
+}
+
+.state-panel.empty-warning {
+    border-color: #FFFF00;
+}
+
+.ascii-banner {
+    font-family: "Courier New", monospace;
+    font-size: 12px;
+    line-height: 1.25;
+    color: #00FF00;
+    margin: 0 auto 14px auto;
+    overflow-x: auto;
+    white-space: pre;
+}
+
+.state-title {
+    font-family: "Courier New", monospace;
+    font-size: 22px;
+    color: #FFFF00;
+    text-shadow: 2px 2px #FF0000;
+    margin: 0 0 10px 0;
+}
+
+.state-desc {
+    color: #CCCCCC;
+    line-height: 1.6;
+    margin: 0 0 16px 0;
+}
+
+.summary-table {
+    width: 100%;
+    max-width: 440px;
+    margin: 0 auto 20px auto;
+    border-collapse: collapse;
+    font-family: "Courier New", monospace;
+    font-size: 13px;
+}
+
+.summary-table td {
+    border: 1px dashed #666666;
+    padding: 7px 10px;
+    text-align: left;
+}
+
+.summary-table td:last-child {
+    text-align: right;
+    font-weight: bold;
+    color: #FFFF00;
+}
+
+.rank-box {
+    display: inline-block;
+    background-color: #000066;
+    border: 2px ridge #333399;
+    color: #00FF00;
+    font-family: "Courier New", monospace;
+    font-weight: bold;
+    padding: 6px 14px;
+    margin-bottom: 18px;
+}
+
+.code-sample {
+    text-align: left;
+    background-color: #111111;
+    border: 1px dashed #666666;
+    padding: 10px 12px;
+    color: #00FF00;
+    font-family: "Courier New", monospace;
+    font-size: 12px;
+    overflow-x: auto;
+    margin: 12px auto 0 auto;
+    max-width: 580px;
+}
+
+/* Stopka portalu */
+.footer {
+    text-align: center;
+    font-size: 10px;
+    color: #888888;
+    padding: 10px;
+    border-top: 1px solid #666666;
+    background-color: #050505;
+}
+
+.hidden {
+    display: none !important;
+}
+
+@media (max-width: 600px) {
+    .header h1 {
+        font-size: 22px;
+    }
+
+    .actions-bar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .retro-btn {
+        width: 100%;
+    }
+
+    .retro-btn-reset {
+        width: auto;
+    }
+}

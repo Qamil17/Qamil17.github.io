@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>~*~ FLUTOWNIA.NET - QUIZ: Modelowanie baz danych ~*~</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="main-container">
+
+    <!-- Pasek powrotu na górze -->
+    <div class="top-nav-bar">
+        <a href="../../testy.html" class="back-btn">[ &lt;&lt; POWRÓT DO LISTY TESTÓW ]</a>
+        <span class="portal-badge">:: TESTOWNIK v1.0 :: WEB 1.0 EDITION ::</span>
+    </div>
+
+    <!-- Nagłówek w stylu Flutownia.net -->
+    <header class="header">
+        <h1>~*~ FLUTOWNIA.NET - QUIZ ~*~</h1>
+        <p class="subtitle">Modelowanie baz danych (Semestr 3)</p>
+    </header>
+
+    <div class="marquee-bar">
+        +++ WIELOKROTNY WYBÓR +++ LOSOWA KOLEJNOŚĆ PYTAŃ I ODPOWIEDZI +++ SYSTEM POWTÓREK DO SKUTKU +++
+    </div>
+
+    <main class="quiz-wrapper">
+
+        <!-- Pasek statystyk widoczny cały czas nad pytaniem -->
+        <section class="stats-bar" aria-label="Statystyki sesji">
+            <div class="stats-top">
+                <div class="stats-text" id="stats-text">
+                    Pozostało w puli: <span class="stat-remaining" id="stat-remaining">0</span>
+                    <span class="stats-sep">|</span>
+                    Zaliczone: <span class="stat-passed" id="stat-passed">0</span> / <span id="stat-total">0</span>
+                    <span class="stats-sep">|</span>
+                    Błędy: <span class="stat-errors" id="stat-errors">0</span>
+                </div>
+                <button type="button" class="retro-btn retro-btn-reset" id="btn-reset-session">
+                    [ RESETUJ SESJĘ ]
+                </button>
+            </div>
+            <div class="progress-track" aria-hidden="true">
+                <div class="progress-fill" id="progress-fill"></div>
+            </div>
+        </section>
+
+        <!-- Panel aktywnego pytania -->
+        <section class="question-panel" id="question-panel">
+            <div class="question-meta">
+                <span class="question-badge" id="question-badge">:: PYTANIE W PULI ::</span>
+                <span class="repeat-badge hidden" id="repeat-badge">[ POWTÓRKA ]</span>
+            </div>
+
+            <p class="question-text" id="question-text"></p>
+            <p class="question-hint">Zaznacz wszystkie poprawne odpowiedzi (może być 1, 2, 3 lub więcej):</p>
+
+            <div class="options-list" id="options-list"></div>
+
+            <div class="feedback-box" id="feedback-box" role="status" aria-live="polite"></div>
+
+            <div class="actions-bar">
+                <button type="button" class="retro-btn retro-btn-check" id="btn-check">
+                    [ SPRAWDŹ ODPOWIEDŹ ]
+                </button>
+                <button type="button" class="retro-btn retro-btn-next" id="btn-next" disabled>
+                    [ NASTĘPNE PYTANIE &gt;&gt; ]
+                </button>
+            </div>
+
+            <div class="shortcuts-info">
+                [ Klawisze: 1-9 zaznacz/odznacz odpowiedź | ENTER / SPACJA: sprawdź lub przejdź dalej ]
+            </div>
+        </section>
+
+        <!-- Ekran pustej bazy pytań -->
+        <section class="state-panel empty-warning" id="empty-panel">
+            <h2 class="state-title">:: BRAK PYTAŃ W BAZIE ::</h2>
+            <p class="state-desc">
+                Tablica <b>BAZA_PYTAN</b> w pliku <b>pytania.js</b> jest obecnie pusta.<br>
+                Wklej gotowe pytania do pliku <b>pytania.js</b> i odśwież stronę (F5).
+            </p>
+            <pre class="code-sample">const BAZA_PYTAN = [
+    {
+        pytanie: "Przykładowe pytanie z baz danych?",
+        odpowiedzi: [
+            "Odpowiedź pierwsza",
+            "Odpowiedź druga",
+            "Odpowiedź trzecia",
+            "Odpowiedź czwarta"
+        ],
+        poprawne: [0, 2]
+    }
+];</pre>
+        </section>
+
+        <!-- Ekran końcowy po zaliczeniu całej puli -->
+        <section class="state-panel" id="finish-panel">
+<pre class="ascii-banner">
+  ======================================================
+  * * *   GRATULACJE! CAŁA PULA ZALICZONA!   * * *
+  ======================================================
+</pre>
+            <h2 class="state-title">~*~ EGZAMIN W KIESZENI! ~*~</h2>
+            <p class="state-desc">
+                Wszystkie pytania z przedmiotu <b>Modelowanie baz danych (Semestr 3)</b> zostały zaliczone bezbłędnie!
+            </p>
+            <div class="rank-box" id="final-rank">RANGA: MISTRZ 3NF</div>
+
+            <table class="summary-table">
+                <tr>
+                    <td>Zaliczone pytania:</td>
+                    <td id="summary-passed">0 / 0</td>
+                </tr>
+                <tr>
+                    <td>Łączna liczba prób:</td>
+                    <td id="summary-attempts">0</td>
+                </tr>
+                <tr>
+                    <td>Liczba błędów (powtórek):</td>
+                    <td id="summary-errors">0</td>
+                </tr>
+                <tr>
+                    <td>Skuteczność:</td>
+                    <td id="summary-accuracy">100%</td>
+                </tr>
+            </table>
+
+            <button type="button" class="retro-btn retro-btn-next" id="btn-restart-finish">
+                [ RESETUJ QUIZ ]
+            </button>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        Copyright (c) 2003 Flutownia.net &bull; Testownik: Modelowanie baz danych (Semestr 3)<br>
+        Zoptymalizowano pod 800x600 &bull; Najlepiej wygląda w każdym oknie przeglądarki!
+    </footer>
+
+</div>
+
+<!-- Osobna baza pytań -->
+<script src="pytania.js"></script>
+
+<!-- Logika aplikacji quizowej -->
+<script>
+(function () {
+    "use strict";
+
+    // Elementy DOM
+    const elStatRemaining = document.getElementById("stat-remaining");
+    const elStatPassed = document.getElementById("stat-passed");
+    const elStatTotal = document.getElementById("stat-total");
+    const elStatErrors = document.getElementById("stat-errors");
+    const elProgressFill = document.getElementById("progress-fill");
+
+    const elQuestionPanel = document.getElementById("question-panel");
+    const elEmptyPanel = document.getElementById("empty-panel");
+    const elFinishPanel = document.getElementById("finish-panel");
+
+    const elQuestionBadge = document.getElementById("question-badge");
+    const elRepeatBadge = document.getElementById("repeat-badge");
+    const elQuestionText = document.getElementById("question-text");
+    const elOptionsList = document.getElementById("options-list");
+    const elFeedbackBox = document.getElementById("feedback-box");
+
+    const btnCheck = document.getElementById("btn-check");
+    const btnNext = document.getElementById("btn-next");
+    const btnResetSession = document.getElementById("btn-reset-session");
+    const btnRestartFinish = document.getElementById("btn-restart-finish");
+
+    const elSummaryPassed = document.getElementById("summary-passed");
+    const elSummaryAttempts = document.getElementById("summary-attempts");
+    const elSummaryErrors = document.getElementById("summary-errors");
+    const elSummaryAccuracy = document.getElementById("summary-accuracy");
+    const elFinalRank = document.getElementById("final-rank");
+
+    // Stan sesji
+    let allQuestions = [];
+    let queue = [];
+    let currentQuestion = null;
+    let currentOptions = [];
+    let totalCount = 0;
+    let passedCount = 0;
+    let errorCount = 0;
+    let attemptCount = 0;
+    let isChecked = false;
+    let isFinished = false;
+
+    /**
+     * Algorytm tasowania Fisher-Yates (zwraca nową przetasowaną kopię tablicy).
+     */
+    function fisherYatesShuffle(list) {
+        const arr = list.slice();
+        for (let i = arr.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            const tmp = arr[i];
+            arr[i] = arr[j];
+            arr[j] = tmp;
+        }
+        return arr;
+    }
+
+    /**
+     * Usuwa opcjonalny sztywny prefiks typu "a) " / "A) " z tekstu odpowiedzi,
+     * aby nie zdradzać oryginalnej pozycji z bazy po przetasowaniu.
+     */
+    function stripLeadingOptionPrefix(text, stripDotPrefix) {
+        const str = String(text == null ? "" : text).trim();
+        if (/^[a-hA-H]\)\s+/.test(str)) {
+            return str.replace(/^[a-hA-H]\)\s+/, "");
+        }
+        if (stripDotPrefix && /^[a-hA-H]\.\s+/.test(str)) {
+            return str.replace(/^[a-hA-H]\.\s+/, "");
+        }
+        return str;
+    }
+
+    /**
+     * Normalizuje pojedyncze pytanie z BAZA_PYTAN do ujednoliconej struktury:
+     * { text: string, options: Array<{ text: string, isCorrect: boolean }>, mistakes: number }
+     */
+    function normalizeQuestion(raw) {
+        if (!raw || typeof raw !== "object") {
+            return null;
+        }
+
+        const qText = raw.pytanie ?? raw.tresc ?? raw.question ?? raw.text ?? raw.q ?? "";
+        const rawAnswers = raw.odpowiedzi ?? raw.answers ?? raw.options ?? raw.opcje ?? raw.a;
+        const rawCorrect = raw.poprawne ?? raw.poprawna ?? raw.correct ?? raw.correctAnswers ?? raw.poprawneOdpowiedzi ?? raw.odpowiedz;
+
+        if (!qText || !rawAnswers) {
+            return null;
+        }
+
+        const correctList = Array.isArray(rawCorrect)
+            ? rawCorrect
+            : (rawCorrect !== undefined && rawCorrect !== null ? [rawCorrect] : []);
+
+        const normalizedCorrectIndices = new Set();
+        const normalizedCorrectKeys = new Set();
+        const normalizedCorrectTexts = new Set();
+
+        const rawStringSet = Array.isArray(rawAnswers)
+            ? new Set(rawAnswers.filter(function (x) { return typeof x === "string"; }).map(function (x) { return x.trim(); }))
+            : new Set();
+
+        correctList.forEach(function (entry) {
+            if (typeof entry === "number" && Number.isInteger(entry)) {
+                normalizedCorrectIndices.add(entry);
+            } else if (typeof entry === "string") {
+                const trimmed = entry.trim();
+                const lower = trimmed.toLowerCase();
+                if (rawStringSet.has(trimmed)) {
+                    normalizedCorrectTexts.add(trimmed);
+                } else if (/^[a-z]$/.test(lower)) {
+                    normalizedCorrectKeys.add(lower);
+                    normalizedCorrectIndices.add(lower.charCodeAt(0) - 97);
+                } else if (/^\d+$/.test(trimmed)) {
+                    normalizedCorrectIndices.add(parseInt(trimmed, 10));
+                } else {
+                    normalizedCorrectTexts.add(trimmed);
+                }
+            }
+        });
+
+        let options = [];
+
+        if (Array.isArray(rawAnswers)) {
+            const allStrings = rawAnswers.every(function (item) {
+                return typeof item === "string";
+            });
+            const allStartWithDotLetter = allStrings && rawAnswers.length > 0 && rawAnswers.every(function (item) {
+                return /^[a-hA-H]\.\s+/.test(item.trim());
+            });
+
+            options = rawAnswers.map(function (item, idx) {
+                if (item && typeof item === "object") {
+                    const optText = item.tekst ?? item.text ?? item.tresc ?? item.label ?? item.odpowiedz ?? "";
+                    const flag = item.poprawna ?? item.correct ?? item.isCorrect ?? item.prawidlowa ?? item.ok;
+                    const key = item.litera ?? item.key ?? item.id;
+                    let isCorrect = Boolean(flag);
+                    if (flag === undefined) {
+                        isCorrect = normalizedCorrectIndices.has(idx)
+                            || (key !== undefined && normalizedCorrectKeys.has(String(key).trim().toLowerCase()))
+                            || normalizedCorrectTexts.has(String(optText).trim());
+                    }
+                    return {
+                        text: stripLeadingOptionPrefix(optText, false),
+                        isCorrect: isCorrect
+                    };
+                }
+
+                const rawText = String(item == null ? "" : item).trim();
+                const isCorrect = normalizedCorrectIndices.has(idx) || normalizedCorrectTexts.has(rawText);
+                return {
+                    text: stripLeadingOptionPrefix(rawText, allStartWithDotLetter),
+                    isCorrect: isCorrect
+                };
+            });
+        } else if (typeof rawAnswers === "object") {
+            const entries = Object.entries(rawAnswers);
+            options = entries.map(function (pair, idx) {
+                const key = String(pair[0]).trim().toLowerCase();
+                const val = String(pair[1] == null ? "" : pair[1]).trim();
+                const isCorrect = normalizedCorrectKeys.has(key)
+                    || normalizedCorrectIndices.has(idx)
+                    || normalizedCorrectTexts.has(val);
+                return {
+                    text: stripLeadingOptionPrefix(val, false),
+                    isCorrect: isCorrect
+                };
+            });
+        }
+
+        if (options.length === 0) {
+            return null;
+        }
+
+        return {
+            text: String(qText).trim(),
+            options: options,
+            mistakes: 0
+        };
+    }
+
+    function loadQuestionBank() {
+        if (typeof BAZA_PYTAN === "undefined" || !Array.isArray(BAZA_PYTAN)) {
+            return [];
+        }
+        return BAZA_PYTAN
+            .map(normalizeQuestion)
+            .filter(function (q) { return q !== null; });
+    }
+
+    function updateStats() {
+        // Pozostało w puli = pytania jeszcze niezaliczone (łącznie z aktualnie wyświetlanym, jeśli nie zaliczone)
+        const remaining = totalCount - passedCount;
+        elStatRemaining.textContent = String(remaining);
+        elStatPassed.textContent = String(passedCount);
+        elStatTotal.textContent = String(totalCount);
+        elStatErrors.textContent = String(errorCount);
+
+        const percent = totalCount > 0 ? Math.round((passedCount / totalCount) * 100) : 0;
+        elProgressFill.style.width = percent + "%";
+    }
+
+    function showEmptyState() {
+        isFinished = false;
+        currentQuestion = null;
+        elQuestionPanel.classList.add("hidden");
+        elFinishPanel.classList.remove("visible");
+        elEmptyPanel.classList.add("visible");
+        updateStats();
+    }
+
+    function showFinishScreen() {
+        isFinished = true;
+        currentQuestion = null;
+        elQuestionPanel.classList.add("hidden");
+        elEmptyPanel.classList.remove("visible");
+        elFinishPanel.classList.add("visible");
+
+        const accuracy = attemptCount > 0 ? Math.round((passedCount / attemptCount) * 100) : 100;
+        elSummaryPassed.textContent = passedCount + " / " + totalCount;
+        elSummaryAttempts.textContent = String(attemptCount);
+        elSummaryErrors.textContent = String(errorCount);
+        elSummaryAccuracy.textContent = accuracy + "%";
+
+        let rank = "RANGA: ADMIN BAZ DANYCH (5.0!)";
+        if (errorCount === 0) {
+            rank = "RANGA: BEZBŁĘDNY MISTRZ BCNF (PERFEKCJA 100%!)";
+        } else if (accuracy >= 85) {
+            rank = "RANGA: ARCHITEKT RELACYJNY (MOCNE 4.5+)";
+        } else if (accuracy >= 65) {
+            rank = "RANGA: SOLIDNY SQL-OWIEC (ZALICZONE!)";
+        } else {
+            rank = "RANGA: WYTRWAŁY WKUWACZ (DO SKUTKU!)";
+        }
+        elFinalRank.textContent = rank;
+
+        updateStats();
+    }
+
+    function renderCurrentQuestion() {
+        if (queue.length === 0) {
+            showFinishScreen();
+            return;
+        }
+
+        isFinished = false;
+        isChecked = false;
+        currentQuestion = queue.shift();
+
+        // Podwójne tasowanie: tasujemy odpowiedzi (Fisher-Yates) przy każdym wyświetleniu
+        currentOptions = fisherYatesShuffle(currentQuestion.options);
+
+        elEmptyPanel.classList.remove("visible");
+        elFinishPanel.classList.remove("visible");
+        elQuestionPanel.classList.remove("hidden");
+
+        // Etykiety pytania
+        elQuestionBadge.textContent = ":: PYTANIE (POZOSTAŁO: " + (queue.length + 1) + ") ::";
+        if (currentQuestion.mistakes > 0) {
+            elRepeatBadge.textContent = "[ POWTÓRKA #" + currentQuestion.mistakes + " ]";
+            elRepeatBadge.classList.remove("hidden");
+        } else {
+            elRepeatBadge.classList.add("hidden");
+        }
+
+        elQuestionText.textContent = currentQuestion.text;
+
+        // Czyścimy komunikat zwrotny
+        elFeedbackBox.className = "feedback-box";
+        elFeedbackBox.textContent = "";
+
+        // Przyciski
+        btnCheck.disabled = false;
+        btnNext.disabled = true;
+        btnNext.textContent = "[ NASTĘPNE PYTANIE >> ]";
+
+        // Render opcji z checkboxami (bez sztywnych liter a/b/c/d)
+        elOptionsList.innerHTML = "";
+        currentOptions.forEach(function (opt, idx) {
+            const label = document.createElement("label");
+            label.className = "option-row";
+            label.dataset.index = String(idx);
+
+            const checkbox = document.createElement("input");
+            checkbox.type = "checkbox";
+            checkbox.className = "option-checkbox";
+            checkbox.id = "opt-cb-" + idx;
+
+            checkbox.addEventListener("change", function () {
+                if (isChecked) {
+                    return;
+                }
+                label.classList.toggle("selected", checkbox.checked);
+            });
+
+            const textSpan = document.createElement("span");
+            textSpan.className = "option-text";
+            textSpan.textContent = opt.text;
+
+            const tagSpan = document.createElement("span");
+            tagSpan.className = "option-tag";
+
+            label.appendChild(checkbox);
+            label.appendChild(textSpan);
+            label.appendChild(tagSpan);
+
+            elOptionsList.appendChild(label);
+        });
+
+        updateStats();
+    }
+
+    function checkAnswer() {
+        if (!currentQuestion || isChecked) {
+            return;
+        }
+
+        isChecked = true;
+        attemptCount += 1;
+
+        const rows = elOptionsList.querySelectorAll(".option-row");
+        let isAllCorrect = true;
+
+        rows.forEach(function (row, idx) {
+            const cb = row.querySelector(".option-checkbox");
+            const tag = row.querySelector(".option-tag");
+            const opt = currentOptions[idx];
+            const userChecked = cb.checked;
+
+            // Zablokuj zmianę zaznaczeń
+            cb.disabled = true;
+            row.classList.add("locked");
+            row.classList.remove("selected");
+
+            if (opt.isCorrect) {
+                // Wszystkie poprawne (zarówno zaznaczone, jak i pominięte) -> zielony + [POPRAWNA]
+                row.classList.add("correct");
+                tag.textContent = "[POPRAWNA]";
+                if (!userChecked) {
+                    isAllCorrect = false;
+                }
+            } else if (userChecked) {
+                // Błędnie zaznaczone przez usera -> czerwony + [BŁĄD]
+                row.classList.add("wrong");
+                tag.textContent = "[BŁĄD]";
+                isAllCorrect = false;
+            } else {
+                // Niezaznaczone i niepoprawne -> przygaszone
+                row.classList.add("neutral-after");
+            }
+        });
+
+        if (isAllCorrect) {
+            passedCount += 1;
+            elFeedbackBox.textContent = ">>> DOBRZE! <<<";
+            elFeedbackBox.className = "feedback-box visible success";
+        } else {
+            errorCount += 1;
+            currentQuestion.mistakes += 1;
+            // Algorytm wkuwania: błędne lub niepełne pytanie wraca na koniec kolejki
+            queue.push(currentQuestion);
+            elFeedbackBox.textContent = ">>> ŹLE! PYTANIE WRACA DO PULI <<<";
+            elFeedbackBox.className = "feedback-box visible error";
+        }
+
+        btnCheck.disabled = true;
+        btnNext.disabled = false;
+        if (queue.length === 0) {
+            btnNext.textContent = "[ ZOBACZ WYNIK >> ]";
+        } else {
+            btnNext.textContent = "[ NASTĘPNE PYTANIE >> ]";
+        }
+
+        // Usuń focus z zablokowanego checkboxa, żeby skróty klawiszowe działały płynnie
+        if (document.activeElement && document.activeElement.classList.contains("option-checkbox")) {
+            document.activeElement.blur();
+        }
+
+        updateStats();
+    }
+
+    function nextQuestion() {
+        if (!isChecked || isFinished) {
+            return;
+        }
+        renderCurrentQuestion();
+    }
+
+    function resetQuiz() {
+        allQuestions = loadQuestionBank();
+        totalCount = allQuestions.length;
+        passedCount = 0;
+        errorCount = 0;
+        attemptCount = 0;
+        isChecked = false;
+        isFinished = false;
+
+        if (totalCount === 0) {
+            queue = [];
+            showEmptyState();
+            return;
+        }
+
+        // Reset licznika pomyłek dla pytań i przetasowanie całej puli (Fisher-Yates)
+        const freshPool = allQuestions.map(function (q) {
+            return {
+                text: q.text,
+                options: q.options.slice(),
+                mistakes: 0
+            };
+        });
+        queue = fisherYatesShuffle(freshPool);
+        renderCurrentQuestion();
+    }
+
+    // Obsługa kliknięć
+    btnCheck.addEventListener("click", checkAnswer);
+    btnNext.addEventListener("click", nextQuestion);
+    btnResetSession.addEventListener("click", function () {
+        btnResetSession.blur();
+        resetQuiz();
+    });
+    btnRestartFinish.addEventListener("click", function () {
+        btnRestartFinish.blur();
+        resetQuiz();
+    });
+
+    // Obsługa klawiatury: Enter / Spacja (zatwierdzanie i przechodzenie dalej) + 1-9 (zaznaczanie opcji)
+    document.addEventListener("keydown", function (e) {
+        if (e.ctrlKey || e.altKey || e.metaKey) {
+            return;
+        }
+
+        const active = document.activeElement;
+        const isNavOrResetFocused = active === btnResetSession
+            || (active && active.tagName === "A");
+
+        if (e.key === "Enter" || e.key === " " || e.code === "Space") {
+            if (isNavOrResetFocused) {
+                return;
+            }
+            if (totalCount === 0) {
+                return;
+            }
+
+            e.preventDefault();
+
+            if (isFinished) {
+                resetQuiz();
+                return;
+            }
+
+            if (!isChecked) {
+                checkAnswer();
+            } else {
+                nextQuestion();
+            }
+            return;
+        }
+
+        // Opcjonalne szybkie zaznaczanie klawiszami 1-9
+        if (!isChecked && !isFinished && /^[1-9]$/.test(e.key)) {
+            const idx = parseInt(e.key, 10) - 1;
+            const cb = document.getElementById("opt-cb-" + idx);
+            if (cb && !cb.disabled) {
+                cb.checked = !cb.checked;
+                cb.dispatchEvent(new Event("change"));
+            }
+        }
+    });
+
+    // Start aplikacji
+    resetQuiz();
+})();
+</script>
+
+</body>
+</html>
