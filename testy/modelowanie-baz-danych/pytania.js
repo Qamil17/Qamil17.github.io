@@ -1,4 +1,5 @@
 const BAZA_PYTAN = [
+  // === PYTANIA Z TESTU / MOODLE (28 pytań) ===
   {
     id: 2,
     question: "W SQL dopuszczalne jest stosowanie operatorów",
@@ -306,5 +307,212 @@ const BAZA_PYTAN = [
       "mogą być używane jako typ kolumny w tabeli"
     ],
     correct: [1, 2, 3]
+  },
+
+  // === NOWE PYTANIA Z WYKŁADU (19 pytań) ===
+  {
+    id: 101,
+    question: "Które typy tabel występują w bazach danych?",
+    options: [
+      "Tabele danych, łączące, podzbioru i walidacyjne.",
+      "Tabele główne, zależności, podrzędne i systemowe.",
+      "Tabele encji, relacji, operacyjne i logiczne.",
+      "Tabele fizyczne, logiczne, konceptualne i relacyjne."
+    ],
+    correct: [0]
+  },
+  {
+    id: 102,
+    question: "Jakie informacje przechowuje model konceptualny?",
+    options: [
+      "Encje i ich atrybuty.",
+      "Relacje między encjami.",
+      "Typy danych w tabelach.",
+      "Struktury danych specyficzne dla systemu SZBD."
+    ],
+    correct: [0, 1]
+  },
+  {
+    id: 103,
+    question: "Czym charakteryzują się analityczne bazy danych (OLAP)?",
+    options: [
+      "Są wykorzystywane wyłącznie w bankowości.",
+      "Przetwarzają transakcje w czasie rzeczywistym.",
+      "Służą do analizowania trendów i danych zmieniających się w czasie.",
+      "Nigdy nie są powiązane z bazami operacyjnymi."
+    ],
+    correct: [2]
+  },
+  {
+    id: 104,
+    question: "Które zdanie o encji jest prawdziwe?",
+    options: [
+      "Encja zawsze reprezentuje pojedyncze wystąpienie obiektu.",
+      "Encja może zawierać różne właściwości dla różnych wystąpień.",
+      "Encja musi mieć unikalną nazwę w liczbie pojedynczej.",
+      "Encja nigdy nie zawiera identyfikatora."
+    ],
+    correct: [2]
+  },
+  {
+    id: 105,
+    question: "Jakie są zalety obiektowych baz danych?",
+    options: [
+      "Spójność reprezentacji.",
+      "Trudność w modelowaniu złożonych encji.",
+      "Hermetyzacja danych.",
+      "Łatwiejsza integracja z obiektowymi językami programowania."
+    ],
+    correct: [0, 2, 3]
+  },
+  {
+    id: 106,
+    question: "Jak transformuje się związek binarny M:N w modelu relacyjnym?",
+    options: [
+      "Tworzy się tabela pośrednia z dwoma kluczami obcymi.",
+      "Klucze obce są przenoszone do jednej z tabel źródłowych.",
+      "Związek jest reprezentowany przez dodatkowe atrybuty w tabelach.",
+      "Nie transformuje się, ponieważ nie występuje w modelu relacyjnym."
+    ],
+    correct: [0]
+  },
+  {
+    id: 107,
+    question: "Co odróżnia dane od informacji?",
+    options: [
+      "Dane są dynamiczne, informacje statyczne.",
+      "Dane to wartości przechowywane w bazie, informacje to przetworzone dane.",
+      "Informacje nie zależą od danych.",
+      "Dane zawsze są przetwarzane automatycznie."
+    ],
+    correct: [1]
+  },
+  {
+    id: 108,
+    question: "Jakie są cechy encji słabej?",
+    options: [
+      "Posiada własny klucz główny.",
+      "Istnieje tylko w kontekście encji nadrzędnej.",
+      "Jest zawsze związana z inną encją za pomocą związku.",
+      "Może istnieć samodzielnie."
+    ],
+    correct: [1, 2]
+  },
+  {
+    id: 109,
+    question: "Encja może mieć więcej niż jeden identyfikator.",
+    options: [
+      "Prawda",
+      "Fałsz"
+    ],
+    correct: [0]
+  },
+  {
+    id: 110,
+    question: "Co oznacza krotka w relacyjnej bazie danych?",
+    options: [
+      "Kolumnę w tabeli.",
+      "Wiersz w tabeli.",
+      "Klucz główny tabeli.",
+      "Powiązanie między tabelami."
+    ],
+    correct: [1]
+  },
+  {
+    id: 111,
+    question: "Jakie cechy posiada encja?",
+    options: [
+      "Ma unikalną nazwę.",
+      "Przedstawia zestaw obiektów o takich samych właściwościach.",
+      "Zawsze posiada atrybuty opcjonalne.",
+      "Każde jej wystąpienie musi być unikalne."
+    ],
+    correct: [0, 1, 3]
+  },
+  {
+    id: 112,
+    question: "Klucz główny może składać się z więcej niż jednego atrybutu.",
+    options: [
+      "Prawda",
+      "Fałsz"
+    ],
+    correct: [0]
+  },
+  {
+    id: 113,
+    question: "Który związek pozwala modelować powiązanie hierarchiczne pomiędzy wystąpieniami jednej encji?",
+    options: [
+      "Związek binarny.",
+      "Związek rekursywny.",
+      "Związek unarny.",
+      "Związek wiele-do-wiele."
+    ],
+    correct: [1]
+  },
+  {
+    id: 114,
+    question: "Jakie relacje między encjami występują w związku 1:N?",
+    options: [
+      "Jedno wystąpienie encji A jest powiązane z wieloma wystąpieniami encji B.",
+      "Każda encja A jest związana z dokładnie jedną encją B.",
+      "Jedno wystąpienie encji A jest powiązane z dokładnie jedną encją B.",
+      "Wiele wystąpień encji A jest powiązanych z wieloma wystąpieniami encji B."
+    ],
+    correct: [0]
+  },
+  {
+    id: 115,
+    question: "Który z poniższych elementów NIE jest zaletą relacyjnych baz danych?",
+    options: [
+      "Łatwa modyfikacja struktury tabel.",
+      "Dane są przechowywane w postaci hierarchicznej.",
+      "Wbudowana wielopoziomowa integralność danych.",
+      "Logiczna i fizyczna niezależność danych."
+    ],
+    correct: [1]
+  },
+  {
+    id: 116,
+    question: "Co oznacza dziedziczenie w hierarchii encji?",
+    options: [
+      "Nadencje dziedziczą atrybuty od podencji.",
+      "Podencje dziedziczą wszystkie atrybuty swojej nadencji.",
+      "Nadencje i podencje mają niezależne atrybuty.",
+      "Podencje nigdy nie dziedziczą relacji."
+    ],
+    correct: [1]
+  },
+  {
+    id: 117,
+    question: "Co oznacza modelowanie danych?",
+    options: [
+      "Proces projektowania struktur baz danych.",
+      "Tworzenie algorytmów do analizy danych.",
+      "Odkrywanie podstawowych elementów danych i ich wzajemnych relacji.",
+      "Projektowanie aplikacji do przetwarzania dużych zbiorów danych."
+    ],
+    correct: [2]
+  },
+  {
+    id: 118,
+    question: "Czym jest model konceptualny bazy danych?",
+    options: [
+      "Jest najbardziej szczegółowym modelem danych.",
+      "Dokumentuje teoretyczne reguły i struktury danych.",
+      "Reprezentuje obiekty i związki na poziomie ogólnym, niezależnym od implementacji.",
+      "Jest podstawą implementacji modelu logicznego."
+    ],
+    correct: [2]
+  },
+  {
+    id: 119,
+    question: "Co zawiera model logiczny?",
+    options: [
+      "Bezpośrednią implementację danych w systemie bazy danych.",
+      "Ogólną reprezentację obiektów biznesowych bez szczegółów technicznych.",
+      "Szczegółowy opis struktur danych, typów i relacji między tabelami.",
+      "Fizyczną organizację plików i indeksów na dysku."
+    ],
+    correct: [2]
   }
 ];
